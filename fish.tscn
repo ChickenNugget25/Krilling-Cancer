@@ -1,0 +1,474 @@
+[gd_scene load_steps=38 format=3 uid="uid://fnw4fmgy3rkm"]
+
+[ext_resource type="Script" uid="uid://b3fydc00etbbb" path="res://scripts/fish_logic.gd" id="1_hgn23"]
+[ext_resource type="Texture2D" uid="uid://nl4x4cu80lrb" path="res://sprites/ui/fishing/IMG_0179.PNG" id="3_6ik3a"]
+[ext_resource type="Texture2D" uid="uid://4oehwbcohpro" path="res://sprites/ui/fishing/IMG_0177.PNG" id="4_8vtik"]
+[ext_resource type="Shader" uid="uid://b4cg3lfu3onsm" path="res://water.gdshader" id="4_10mov"]
+[ext_resource type="Texture2D" uid="uid://nah8nxmclx6j" path="res://sprites/ui/fishing/IMG_0178.PNG" id="5_8vtik"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="5_10mov"]
+[ext_resource type="Texture2D" uid="uid://h4wau1hrw5uc" path="res://sprites/ui/shrimp_icons/ayden_shrimp.png" id="7_xn1kp"]
+[ext_resource type="Script" uid="uid://dhpgnrriyunfs" path="res://scripts/shrimp_caught_display.gd" id="8_88fb6"]
+[ext_resource type="Texture2D" uid="uid://43s3o7sah41d" path="res://sprites/ui/Gear.png" id="8_nlehx"]
+[ext_resource type="Texture2D" uid="uid://bufdxh3kwla80" path="res://sprites/ui/shrimp_icons/shrimpy_shrimp.png" id="8_qgvfm"]
+[ext_resource type="Shader" uid="uid://cimpwnr1wyef0" path="res://percent_full.gdshader" id="9_8v5cd"]
+[ext_resource type="Texture2D" uid="uid://cm1q8r54iq00r" path="res://sprites/ui/shrimp_icons/fried_shrimp.png" id="9_x3ly3"]
+[ext_resource type="Texture2D" uid="uid://draogejstb3rl" path="res://sprites/ui/shrimp_icons/shrimpina.png" id="10_88fb6"]
+[ext_resource type="Texture2D" uid="uid://dlnyjg5r7t7w" path="res://sprites/ui/shrimp_icons/shrimp_fried_rice.png" id="11_8v5cd"]
+[ext_resource type="Texture2D" uid="uid://3gea5egv0toh" path="res://sprites/ui/shrimp_icons/ddr_shrimp.png" id="12_k2gqy"]
+[ext_resource type="Texture2D" uid="uid://c05rwfbxxm556" path="res://sprites/ui/shrimp_icons/staker_shrimp.png" id="13_rd0vw"]
+[ext_resource type="Texture2D" uid="uid://c5rdlywdutxv1" path="res://sprites/ui/shrimp_icons/boxer_shrimp.png" id="14_wbpsd"]
+[ext_resource type="Texture2D" uid="uid://dhj7jo7jnuusp" path="res://sprites/ui/IMG_0127.PNG" id="18_k2gqy"]
+[ext_resource type="Script" uid="uid://c80tywuaqfbsl" path="res://scripts/margin_container.gd" id="18_rd0vw"]
+[ext_resource type="Script" uid="uid://d1j3jya02w60j" path="res://scripts/gallery_button.gd" id="20_jj7e5"]
+[ext_resource type="AudioStream" uid="uid://b2c0bdfxr5dnp" path="res://sounds/ui/Click.wav" id="20_jogki"]
+[ext_resource type="Script" uid="uid://6oxsjpssrqog" path="res://scripts/play_with_pitch_mod.gd" id="21_5yinw"]
+[ext_resource type="AudioStream" uid="uid://qq1l3wtdnnhu" path="res://music/ui/Ambienceocean.wav" id="22_bgh2k"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="23_jj7e5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn1kp"]
+shader = ExtResource("4_10mov")
+shader_parameter/speed = 0.2
+shader_parameter/frequency = 8.0
+
+[sub_resource type="Shader" id="Shader_88fb6"]
+code = "shader_type canvas_item;
+
+uniform float percent = 0.0;
+uniform vec3 color = vec3(0.2706, 0.2706, 0.2706);
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+	
+	if ((1.0 - UV.y) >= percent) {
+		COLOR = vec4(mix(COLOR.rgb, color, 0.8), COLOR.a);
+	}
+	
+	
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8v5cd"]
+shader = SubResource("Shader_88fb6")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k2gqy"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rd0vw"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wbpsd"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jogki"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5yinw"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgh2k"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jj7e5"]
+shader = ExtResource("9_8v5cd")
+shader_parameter/percent = 0.0
+shader_parameter/color = Vector3(0, 0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k2gqy"]
+font_size = 48
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k2gqy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jj7e5"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_hgn23")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(583, 399)
+texture = ExtResource("4_8vtik")
+script = ExtResource("5_10mov")
+
+[node name="water" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_xn1kp")
+position = Vector2(578, 392)
+texture = ExtResource("5_8vtik")
+script = ExtResource("5_10mov")
+
+[node name="rod" type="Sprite2D" parent="."]
+position = Vector2(662, 301)
+texture = ExtResource("3_6ik3a")
+hframes = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(573, 125.99999)
+rotation = 0.2617994
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_xn1kp")
+flip_h = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -851.0
+offset_bottom = 81.0
+grow_horizontal = 0
+alignment = 2
+script = ExtResource("8_88fb6")
+
+[node name="shrimpy" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_8v5cd")
+layout_mode = 2
+texture = ExtResource("8_qgvfm")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ayden" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_k2gqy")
+layout_mode = 2
+texture = ExtResource("7_xn1kp")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="fried" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_rd0vw")
+layout_mode = 2
+texture = ExtResource("9_x3ly3")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="shrimpina" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_wbpsd")
+layout_mode = 2
+texture = ExtResource("10_88fb6")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="shrimp_fried" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_jogki")
+layout_mode = 2
+texture = ExtResource("11_8v5cd")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ddr_shrimp" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_5yinw")
+layout_mode = 2
+texture = ExtResource("12_k2gqy")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="staker_shrimp" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_bgh2k")
+layout_mode = 2
+texture = ExtResource("13_rd0vw")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="boxer_shrimp" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+material = SubResource("ShaderMaterial_jj7e5")
+layout_mode = 2
+texture = ExtResource("14_wbpsd")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer"]
+offset_right = 118.0
+offset_bottom = 119.0
+texture_normal = ExtResource("8_nlehx")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+script = ExtResource("18_rd0vw")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("18_k2gqy")
+patch_margin_left = 24
+patch_margin_top = 5
+patch_margin_right = 24
+patch_margin_bottom = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Game Volume"
+label_settings = SubResource("LabelSettings_k2gqy")
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+theme_override_constants/margin_top = 17
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer4/MarginContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_k2gqy")
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 17
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_k2gqy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_top = 17
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Dialogue Volume"
+label_settings = SubResource("LabelSettings_k2gqy")
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+theme_override_constants/margin_top = 17
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Reset Save Data"
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_k2gqy")
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = " Back"
+
+[node name="AreYouSure" type="MarginContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/AreYouSure"]
+layout_mode = 2
+texture = ExtResource("18_k2gqy")
+patch_margin_left = 24
+patch_margin_top = 5
+patch_margin_right = 24
+patch_margin_bottom = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/AreYouSure/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.5
+offset_right = 126.5
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 35
+
+[node name="Label2" type="Label" parent="CanvasLayer/AreYouSure/NinePatchRect/MarginContainer"]
+layout_mode = 2
+text = "Are You Sure?"
+label_settings = SubResource("LabelSettings_k2gqy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/AreYouSure/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = -37.5
+offset_right = 249.0
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="No" type="Button" parent="CanvasLayer/AreYouSure/NinePatchRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 66
+text = "No"
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/AreYouSure/NinePatchRect/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 145
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jj7e5")
+
+[node name="Yes" type="Button" parent="CanvasLayer/AreYouSure/NinePatchRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 66
+text = "Yes"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="GalleryButton" type="Button" parent="CanvasLayer/MarginContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+disabled = true
+text = "Gallery"
+script = ExtResource("20_jj7e5")
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_jogki")
+bus = &"SFX"
+script = ExtResource("21_5yinw")
+start_at = 0.35
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_bgh2k")
+script = ExtResource("23_jj7e5")
+
+[connection signal="pressed" from="CanvasLayer/TextureButton" to="CanvasLayer/MarginContainer" method="_on_texture_button_pressed"]
+[connection signal="save_data_reset" from="CanvasLayer/MarginContainer" to="CanvasLayer/HBoxContainer" method="_on_margin_container_save_data_reset"]
+[connection signal="drag_ended" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer4/MarginContainer/HSlider" to="CanvasLayer/MarginContainer" method="_game_volume_changed"]
+[connection signal="drag_ended" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HSlider" to="CanvasLayer/MarginContainer" method="_sfx_volume_changed"]
+[connection signal="drag_ended" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/HSlider" to="CanvasLayer/MarginContainer" method="_music"]
+[connection signal="drag_ended" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer/HSlider" to="CanvasLayer/MarginContainer" method="_dialogue"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer5/Button" to="CanvasLayer/MarginContainer" method="_on_reset_save_data_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/Button" to="CanvasLayer/MarginContainer" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/AreYouSure/NinePatchRect/HBoxContainer/No" to="CanvasLayer/MarginContainer" method="_reset_save_no"]
+[connection signal="pressed" from="CanvasLayer/AreYouSure/NinePatchRect/HBoxContainer/Yes" to="CanvasLayer/MarginContainer" method="_reset_save_yes"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer2/GalleryButton" to="CanvasLayer/MarginContainer2/GalleryButton" method="_pressed"]

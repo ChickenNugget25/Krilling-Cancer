@@ -1,0 +1,149 @@
+[gd_scene load_steps=12 format=3 uid="uid://bw4nql78075ju"]
+
+[ext_resource type="Script" uid="uid://dccbopfv87stv" path="res://scripts/musical_shrimp/guitar.gd" id="1_4etkr"]
+[ext_resource type="Texture2D" uid="uid://cb3ik14tkrpk3" path="res://sprites/musical_shrimp/space.png" id="2_wrsyh"]
+[ext_resource type="Texture2D" uid="uid://ctabqif8t0uha" path="res://sprites/musical_shrimp/guitar.png" id="3_euwy2"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="3_gin6y"]
+[ext_resource type="AudioStream" uid="uid://cyy7s61ui1aja" path="res://music/musical_shrimp/MusicalShrimpFinal.mp3" id="5_s2es7"]
+[ext_resource type="AudioStream" uid="uid://bsto7uima05bk" path="res://sounds/musical_shrimp/Discordedguitar.wav" id="6_u6nd6"]
+[ext_resource type="Texture2D" uid="uid://blejoxwituaym" path="res://sprites/musical_shrimp/ayden_shrimp.png" id="7_qmuxt"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="8_j2tj3"]
+[ext_resource type="Script" uid="uid://dguomqfj4madp" path="res://encounters/musical_shrimp/panel.gd" id="9_lyxmy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g48ao"]
+font_size = 48
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lyxmy"]
+font_size = 48
+font_color = Color(1, 0.4862745, 1, 1)
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Guitar" type="Node2D"]
+script = ExtResource("1_4etkr")
+colors = Array[Color]([Color(0.4509804, 0.76862746, 0.3882353, 1), Color(0.96862745, 0.8117647, 0.33333334, 1), Color(1, 0.10980392, 0.7058824, 1), Color(1, 1, 1, 1)])
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_wrsyh")
+script = ExtResource("3_gin6y")
+
+[node name="Guitar" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.59999996, 0.6)
+texture = ExtResource("3_euwy2")
+script = ExtResource("3_gin6y")
+
+[node name="spawn1" type="Node2D" parent="."]
+position = Vector2(534, 1)
+
+[node name="spawn2" type="Node2D" parent="."]
+position = Vector2(562, 1)
+
+[node name="spawn3" type="Node2D" parent="."]
+position = Vector2(588, 1)
+
+[node name="spawn4" type="Node2D" parent="."]
+position = Vector2(616, 1)
+
+[node name="end1" type="Node2D" parent="."]
+position = Vector2(404, 490)
+
+[node name="end2" type="Node2D" parent="."]
+position = Vector2(510, 490)
+
+[node name="end3" type="Node2D" parent="."]
+position = Vector2(640, 490)
+
+[node name="end4" type="Node2D" parent="."]
+position = Vector2(746, 490)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_s2es7")
+bus = &"Music"
+
+[node name="DiscordantNote" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_u6nd6")
+bus = &"SFX"
+
+[node name="AydenShrimp" type="Sprite2D" parent="."]
+position = Vector2(953, 240)
+scale = Vector2(-0.6, 0.6)
+texture = ExtResource("7_qmuxt")
+script = ExtResource("8_j2tj3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_lyxmy")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -24.5
+offset_right = 200.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press 'Space' To Start!"
+label_settings = SubResource("LabelSettings_g48ao")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 736.0
+offset_top = 507.0
+offset_right = 776.0
+offset_bottom = 556.0
+text = "L"
+label_settings = SubResource("LabelSettings_lyxmy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+offset_left = 486.0
+offset_top = 509.0
+offset_right = 526.0
+offset_bottom = 558.0
+text = "S"
+label_settings = SubResource("LabelSettings_lyxmy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer"]
+offset_left = 625.0
+offset_top = 509.0
+offset_right = 665.0
+offset_bottom = 558.0
+text = "K"
+label_settings = SubResource("LabelSettings_lyxmy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="CanvasLayer"]
+offset_left = 374.0
+offset_top = 511.0
+offset_right = 414.0
+offset_bottom = 560.0
+text = "A"
+label_settings = SubResource("LabelSettings_lyxmy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_timeout"]

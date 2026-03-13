@@ -1,0 +1,265 @@
+[
+	{
+		"text": "Thanks for coming to dinner with me, Anthony!!"
+	},
+	{
+		"text": "Have you figured out what you want to eat yet?",
+		"options": ["I'm thinking the chicken sandwich", "probably the kale salad", "maybe the shrimp scampi"],
+		"options_path": [
+			[
+				{
+					"text": "Oh.. I didn't realize you eat meat. I'm a vegan myself, as I might've already said before. I mean it's okay, like I don't really mind but yeah..",
+					"rating": -50,
+					"sprite": "indifferent"
+				}
+			],
+			[
+				{
+					"text": "Oooooh yesss! I have that like everytime I'm here!",
+					"rating": 50,
+					"sprite": "blush"
+				}
+			],
+			[
+				{
+					"text": "..Anthony what the shrimp!? Why would you even say something so gross and disgusting!?",
+					"options": ["Baby, chill! It was just a joke!", "Shrimpz r Yummy!"],
+					"options_path": [
+						[
+							{
+								"text": "Ohh.. Haha, hahahaha babe you always were a jokester! Haha I have a joke for you too lol. Why did the shrimp push the human in front of a car?",
+								"options": ["Why?"],
+								"options_path": [
+									[
+										{
+											"text": "Because he's a stupid flamingo who deserves to die.",
+											"sprite": "evil",
+											"game_over": true
+										}
+									]
+								]
+							}
+						],
+						[
+							{
+								"text": "Babyyy!! Not in public!!!",
+								"sprite": "surprised",
+								"rating": 100
+							}
+						]
+					]
+				}
+			]
+		]
+	},
+	{
+		"text": "Did you see our waiter?? He's a jumbo shrimp.. wowza!",
+		"options": ["Babe could you please not talk about other men that way..", "He was spicier than spicy shrimp ramen!"],
+		"options_path": [
+			[
+				{
+					"text": "Oh my gosh! That's so emotionally mature of you to set a boundary on our relationshrimp!! I'll definitely stop doing that baby!",
+					"rating": 100,
+					"sprite": "happy"
+				}
+			],
+			[
+				{
+					"text": "Babe!!! I know you did not just say that shrimp while we're in a relationshrimp!",
+					"rating": -100,
+					"sprite": "mad"
+				}
+			]
+		]
+	},
+	{
+		"text": "Hmm... What do you think about the current socio-political-economical state of the world right now?",
+		"options": ["Do you mean in, like, Ghana or something?", "What do you think about the current socio-political-psychological-economical state of the world right now?"],
+		"options_path": [
+			[
+				{
+					"text": "Hahaha silly! Ghana's not a real place!!",
+					"rating": 50,
+					"sprite": "happy"
+				}
+			],
+			[
+				{
+					"text": "Oh well you know I think it's pretty cool and all.. Like I like what Shrimpislava is doing in their government and all..",
+					"rating": -50,
+					"sprite": "indifferent",
+					"options": ["Shrimpislava? Isn't that the country that outlawed same-shrimp marraige??", "Shrimpislava's government is kind of crumbling to the ground I think."],
+					"options_path": [
+						[
+							{
+								"text": "No, no, I think you're mistaken actually..",
+								"rating": -45,
+								"options": ["No, I'm actually a geologist", "Oh yeah no you're right I don't think they did that"],
+								"options_path": [
+									[
+										{
+											"text": "Wait. You told me you were a scientist. Did you lie to me??",
+											"rating": -50,
+											"sprite": "mad",
+											"options": ["No I would never lie baby!!", "Yes I lied."],
+											"options_path": [
+												[
+													{
+														"text": "Well you definitely lied. Unless you're both a geologist and a scientist.. Wait are you both a geologist and a scientist??",
+														"rating": -25,
+														"sprite": "indifferent",
+														"options": ["Yeah I'm both a geologist and a scientist!!", "No I'm actually not"],
+														"options_path": [
+															[
+																{
+																	"text": "Ok then: in what place would you find all of the following officially named rocks? Adirondack, Barnacle Bill, Bathurst Inlet, Big Joe.",
+																	"sprite": "challenging",
+																	"options": ["Africa", "Mars", "The Pacific Ocean"],
+																	"options_path": [
+																		[
+																			{
+																				"text": "NOPE! You lying sack of shrimp!",
+																				"rating": -100,
+																				"sprite": "mad"
+																			}
+																		],
+																		[
+																			{
+																				"text": "Omg you got it right! You really are both a scientist and a geologist!! I'm sorry I ever doubted you!!",
+																				"rating": 250,
+																				"sprite": "surprised"
+																			}
+																		],
+																		[
+																			{
+																				"text": "NOPE! You lying sack of shrimp!",
+																				"rating": -100,
+																				"sprite": "mad"
+																			}
+																		]
+																	]
+																}
+															],
+															[
+																{
+																	"text": "ARGGG You're a flamingo!! Don't lie to me Anthony!",
+																	"rating": -75,
+																	"sprite": "mad"
+																}
+															]
+														]
+													}
+												],
+												[
+													{
+														"text": "Okay, well why did you lie that's so fake of you what the heck.",
+														"rating": -50,
+														"sprite": "mad"
+													}
+												]
+											]
+										}
+									],
+									[
+										{
+											"text": "Yeah duh, babe, I'm actually really educated about the current socio-political-psychological-feminist-economical state of the world!",
+											"rating": 100,
+											"sprite": "blush"
+										}
+									]
+								]
+							}
+						],
+						[
+							{
+								"text": "Oh my gosh wow you're so knowledgeable about the current socio-political-psychological-ecological-economical-sociological state of the world right now!!!!",
+								"rating": 100,
+								"sprite": "surprised"
+							}
+						]
+					]
+				}
+			]
+		]
+	},
+	{
+		"text": "Hmm.. Should we split the check or should you pay for it?",
+		"options": ["Uhh you pay for it.", "Yeah let's split it", "I'll pay I guess"],
+		"options_path": [
+			[
+				{
+					"text": "What the Shell Anthony I'm not made of fishing money!! Why don't you just pay for it?? You're the money bags scientist!! Jeezow!",
+					"rating": -50,
+					"sprite": "mad"
+				}
+			],
+			[
+				{
+					"text": "Yeah I'm cool with that! It was a nice dinner and plus I ordered like way more than you did so we can ask for an itemized receipt.",
+					"rating": 50,
+					"sprite": "happy"
+				}
+			],
+			[
+				{
+					"text": "Okay geez if you really think I'm that broke maybe we shouldn't even be dating.",
+					"rating": -50,
+					"sprite": "mad"
+				}
+			]
+		]
+	},
+	{
+		"check": ">50",
+		"true": [
+			{
+				"text": "Anthony.. I.. I want to tell you something.",
+				"sprite": "blush"
+			},
+			{
+				"text": "Anthony, I.. Well, I LOVE YOU, ANTHONY!!",
+				"sprite": "surprised"
+			},
+			{
+				"text": "What about you, do you love me too??",
+				"options": ["I love you more than Cod!", "I love you to the moon and back!", "I don't love you. I hate you."],
+				"options_path": [
+					[
+						{
+							"text": "Anthony no, no! You can't say that! Don't insult Cod like that.",
+							"rating": -50,
+							"sprite": "indifferent"
+						}
+					],
+					[
+						{
+							"text": "Oh my gosh, yes baby!! I love you so much!!!",
+							"instant_win": true
+						}
+					],
+					[
+						{
+							"text": "Oh.. Well I guess if that's how you feel..",
+							"game_over": true
+						}
+					]
+				]
+			}
+		]
+	},
+	{
+		"check": ">50",
+		"true": [
+			{
+				"text": "Whatever, let's get married!!",
+				"instant_win": true
+			}
+		],
+		"false": [
+			{
+				"text": "I don't know if we should keep seeing each other..",
+				"game_over": true
+			}
+		]
+	}
+]

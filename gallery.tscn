@@ -1,0 +1,99 @@
+[gd_scene load_steps=9 format=3 uid="uid://7cv4el61y0ew"]
+
+[ext_resource type="Texture2D" uid="uid://4oehwbcohpro" path="res://sprites/ui/fishing/IMG_0177.PNG" id="1_d3htb"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="2_l6m5p"]
+[ext_resource type="Shader" uid="uid://b4cg3lfu3onsm" path="res://water.gdshader" id="3_bvpv7"]
+[ext_resource type="Texture2D" uid="uid://nah8nxmclx6j" path="res://sprites/ui/fishing/IMG_0178.PNG" id="4_p1a2d"]
+[ext_resource type="AudioStream" uid="uid://qq1l3wtdnnhu" path="res://music/ui/Ambienceocean.wav" id="5_1hwuq"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="6_op3a4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tw5dh"]
+shader = ExtResource("3_bvpv7")
+shader_parameter/speed = 0.2
+shader_parameter/frequency = 8.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4rdsk"]
+font_size = 78
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Gallery" type="Node2D"]
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(583, 399)
+texture = ExtResource("1_d3htb")
+script = ExtResource("2_l6m5p")
+
+[node name="water" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_tw5dh")
+position = Vector2(578, 392)
+texture = ExtResource("4_p1a2d")
+script = ExtResource("2_l6m5p")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.0
+offset_right = 230.0
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+text = "Gallery"
+label_settings = SubResource("LabelSettings_4rdsk")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer7" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_1hwuq")
+script = ExtResource("6_op3a4")

@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://bkve2spex66hq"]
+
+[ext_resource type="Script" uid="uid://kjovsc2cppef" path="res://scripts/shrimpy_shrimp/shrimpy_shrimp.gd" id="1_m1mg6"]
+[ext_resource type="Texture2D" uid="uid://dn6djshw1weon" path="res://sprites/shrimpy/bg.PNG" id="2_t85ex"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="3_o48jq"]
+[ext_resource type="Texture2D" uid="uid://cohmjxdul8bw5" path="res://sprites/shrimpy/hero.PNG" id="4_wve50"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="5_wve50"]
+[ext_resource type="AudioStream" uid="uid://df5mi3eavkrrn" path="res://music/shrimpy_shrimp/ShrimpyShrimp.wav" id="6_am2yk"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="7_vku7v"]
+[ext_resource type="AudioStream" uid="uid://rdakw0lgcmxv" path="res://sounds/shrimpy_shrimp/ThrowingBook.wav" id="8_vku7v"]
+[ext_resource type="AudioStream" uid="uid://cobjrkoncu4eh" path="res://sounds/shrimpy_shrimp/KeyPress.wav" id="9_hvdgo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m1mg6"]
+font_size = 32
+
+[node name="ShrimpyShrimp" type="Node2D"]
+script = ExtResource("1_m1mg6")
+is_math = true
+
+[node name="Bg" type="Sprite2D" parent="."]
+position = Vector2(562, 315)
+scale = Vector2(0.6140625, 0.6009259)
+texture = ExtResource("2_t85ex")
+script = ExtResource("3_o48jq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="InputBox" type="Label" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+text = "Hello World"
+label_settings = SubResource("LabelSettings_m1mg6")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="above" type="Node2D" parent="."]
+position = Vector2(40, 162)
+
+[node name="end" type="Node2D" parent="."]
+position = Vector2(568, 619)
+
+[node name="Hero" type="Sprite2D" parent="."]
+position = Vector2(846, 306)
+texture = ExtResource("4_wve50")
+script = ExtResource("5_wve50")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_am2yk")
+bus = &"Music"
+script = ExtResource("7_vku7v")
+
+[node name="shoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_vku7v")
+bus = &"SFX"
+
+[node name="keypress" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_hvdgo")
+pitch_scale = 0.9
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="_timeout"]

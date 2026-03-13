@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cs3koy0mbckvg"]
+
+[ext_resource type="AudioStream" uid="uid://dpt5mlxfis7vo" path="res://sounds/shrimpina/talk.wav" id="1_cxuf8"]
+[ext_resource type="Script" uid="uid://vwqr2qwjhso5" path="res://scripts/shrimpina/talk.gd" id="2_6b0vr"]
+
+[node name="talk" type="AudioStreamPlayer"]
+stream = ExtResource("1_cxuf8")
+pitch_scale = 0.9
+bus = &"SFX"
+script = ExtResource("2_6b0vr")

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmkvfui01lfcj"]
+
+[ext_resource type="Texture2D" uid="uid://b8yfa18hyttv7" path="res://icon.svg" id="1_ga1xr"]
+[ext_resource type="Script" uid="uid://h1pmne54yxcp" path="res://scripts/shrimp_fried_rice/veggie.gd" id="2_glead"]
+[ext_resource type="AudioStream" uid="uid://oo3sjmbi5aqf" path="res://sounds/shrimp_fried_rice/VegetablesinPot.wav" id="3_upwsc"]
+
+[node name="Veggie" type="Sprite2D"]
+texture = ExtResource("1_ga1xr")
+script = ExtResource("2_glead")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.12773594, 0.12773594, 0.12773594, 0.22745098)
+position = Vector2(21, 99.25)
+scale = Vector2(1.0078125, 0.2617188)
+texture = ExtResource("1_ga1xr")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_upwsc")
+pitch_scale = 1.2
+bus = &"SFX"
+
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_sound_done"]

@@ -1,0 +1,68 @@
+[gd_scene load_steps=16 format=3 uid="uid://dt5pml84yp3os"]
+
+[ext_resource type="Script" uid="uid://dol0nyt6hghkm" path="res://scripts/shrimp_fried_rice/shrimp_fried_rice.gd" id="1_wl4su"]
+[ext_resource type="Texture2D" uid="uid://b14sxcbe5ktw" path="res://sprites/shrimp_fried_rice/IMG_0103.PNG" id="2_ibgx5"]
+[ext_resource type="Texture2D" uid="uid://b8yfa18hyttv7" path="res://icon.svg" id="2_n67g6"]
+[ext_resource type="Script" uid="uid://cj5afmvf4oy57" path="res://scripts/shrimp_fried_rice/knife.gd" id="3_2gsow"]
+[ext_resource type="Texture2D" uid="uid://c10rjvsraw7db" path="res://sprites/shrimp_fried_rice/IMG_0082.PNG" id="5_ibgx5"]
+[ext_resource type="Texture2D" uid="uid://bwgilva6qyrx4" path="res://sprites/shrimp_fried_rice/shrimp_fried_rice.png" id="5_trtwj"]
+[ext_resource type="Texture2D" uid="uid://btsdhwrndv2jh" path="res://sprites/shrimp_fried_rice/IMG_0093.PNG" id="5_usrph"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="6_guaat"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="6_p5na8"]
+[ext_resource type="Shader" uid="uid://bav5pvvgwl86u" path="res://scripts/shrimp_fried_rice/chopping.gdshader" id="7_guaat"]
+[ext_resource type="AudioStream" uid="uid://b2onclrcxxrri" path="res://sounds/shrimp_fried_rice/KnifeSwung.wav" id="11_2p8ua"]
+[ext_resource type="AudioStream" uid="uid://dll2c2p0mui1x" path="res://music/shrimp_fried_rice/ChefShrimp.wav" id="12_u8l73"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="13_vvqbb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2p8ua"]
+shader = ExtResource("7_guaat")
+shader_parameter/percent_total_cut = 0.0
+shader_parameter/percent_cut_at = 0.5
+shader_parameter/cut_amount = 0.02
+
+[sub_resource type="Curve" id="Curve_54efr"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Chopping" type="Node2D"]
+script = ExtResource("1_wl4su")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(567, 342)
+texture = ExtResource("2_ibgx5")
+script = ExtResource("6_p5na8")
+
+[node name="Img0082" type="Sprite2D" parent="."]
+position = Vector2(576.5, 322.50003)
+scale = Vector2(1.5930555, 1.3562499)
+texture = ExtResource("5_ibgx5")
+script = ExtResource("6_p5na8")
+
+[node name="Img0104" type="Sprite2D" parent="."]
+position = Vector2(945, 283)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_trtwj")
+script = ExtResource("6_guaat")
+
+[node name="Veggie" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2p8ua")
+position = Vector2(583, 447)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_n67g6")
+
+[node name="Knife" type="Sprite2D" parent="."]
+position = Vector2(901.8125, 307)
+texture = ExtResource("5_usrph")
+offset = Vector2(63.59, 0)
+script = ExtResource("3_2gsow")
+curve = SubResource("Curve_54efr")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_2p8ua")
+pitch_scale = 0.9
+bus = &"SFX"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_u8l73")
+bus = &"Music"
+script = ExtResource("13_vvqbb")

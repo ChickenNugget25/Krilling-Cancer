@@ -1,0 +1,134 @@
+[gd_scene load_steps=16 format=3 uid="uid://b6kwm6fa4qyq"]
+
+[ext_resource type="Texture2D" uid="uid://dtrgccxw11gvs" path="res://sprites/boxer_shrimp/Crab-Sheet.png" id="1_nmupo"]
+[ext_resource type="Script" uid="uid://cw8ewtp52nv0l" path="res://scripts/boxer_shrimp/crab.gd" id="2_nmupo"]
+[ext_resource type="AudioStream" uid="uid://cgf4qlgmy08af" path="res://sounds/boxer/Crab Damage.wav" id="3_sca8d"]
+[ext_resource type="Script" uid="uid://6oxsjpssrqog" path="res://scripts/play_with_pitch_mod.gd" id="5_xes6i"]
+[ext_resource type="AudioStream" uid="uid://bwd7ebcsxb5is" path="res://sounds/boxer/Crabdeath.wav" id="6_koloe"]
+[ext_resource type="AudioStream" uid="uid://c7u10wgmcw3nm" path="res://sounds/boxer/Crabcheer.wav" id="6_xes6i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jomld"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(76, 80, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jj6l0"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(76, 0, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx1m3"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(0, 80, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rkhu"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(0, 0, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tme0t"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(76, 40, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pugau"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(152, 40, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5omhg"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(0, 40, 76, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4c5j"]
+atlas = ExtResource("1_nmupo")
+region = Rect2(152, 0, 76, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jomld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jomld")
+}],
+"loop": true,
+"name": &"defeated",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jj6l0")
+}],
+"loop": true,
+"name": &"dodge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx1m3")
+}],
+"loop": true,
+"name": &"face_shot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rkhu")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tme0t")
+}],
+"loop": true,
+"name": &"punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pugau")
+}],
+"loop": true,
+"name": &"stomach_shot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5omhg")
+}],
+"loop": true,
+"name": &"tell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4c5j")
+}],
+"loop": true,
+"name": &"tell2",
+"speed": 5.0
+}]
+
+[node name="Crab" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_jomld")
+animation = &"tell"
+script = ExtResource("2_nmupo")
+
+[node name="DodgeTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="CrabHurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sca8d")
+bus = &"SFX"
+script = ExtResource("5_xes6i")
+
+[node name="cheer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_xes6i")
+volume_db = -5.042
+bus = &"SFX"
+
+[node name="death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_koloe")
+bus = &"SFX"
+
+[connection signal="animation_looped" from="." to="." method="_on_animation_looped"]
+[connection signal="timeout" from="DodgeTimer" to="." method="_timeout"]

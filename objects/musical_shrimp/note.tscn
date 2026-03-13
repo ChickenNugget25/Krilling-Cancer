@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpjwhvesk2x6h"]
+
+[ext_resource type="Texture2D" uid="uid://vuhra7jb7unf" path="res://sprites/musical_shrimp/button.png" id="1_1i72j"]
+
+[node name="note" type="Sprite2D"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_1i72j")

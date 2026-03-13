@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://b202oqvciooc"]
+
+[ext_resource type="Script" uid="uid://comuor63vw23g" path="res://scripts/fried_shrimp/shrimp.gd" id="1_1vdns"]
+[ext_resource type="Texture2D" uid="uid://bcn3hdqgq1c6x" path="res://sprites/ui/shrimp_icons/basic_shrimp.png" id="1_s6b4t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6b4t"]
+size = Vector2(128, 129)
+
+[node name="Sprite2D" type="Sprite2D"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_s6b4t")
+script = ExtResource("1_1vdns")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_s6b4t")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_timeout"]

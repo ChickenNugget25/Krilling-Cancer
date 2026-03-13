@@ -1,0 +1,163 @@
+[gd_scene load_steps=18 format=3 uid="uid://bvegt4oe7mwqf"]
+
+[ext_resource type="Script" uid="uid://3b84pdvpj0it" path="res://scripts/musical_shrimp/xylophone.gd" id="1_dhru0"]
+[ext_resource type="Texture2D" uid="uid://cb3ik14tkrpk3" path="res://sprites/musical_shrimp/space.png" id="2_yoxw7"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="3_1rfw0"]
+[ext_resource type="Texture2D" uid="uid://cl5leqefr5qd8" path="res://sprites/musical_shrimp/xy.PNG" id="3_bb5cq"]
+[ext_resource type="Texture2D" uid="uid://cdh6dq2k1mkfx" path="res://sprites/musical_shrimp/xylophone_sticks/left_hit_1.png" id="4_kq137"]
+[ext_resource type="Texture2D" uid="uid://4xdsoacyp04t" path="res://sprites/musical_shrimp/xylophone_sticks/left_hit_2.png" id="5_yyc20"]
+[ext_resource type="Texture2D" uid="uid://vbr8l58xoxr4" path="res://sprites/musical_shrimp/xylophone_sticks/left_idle.png" id="6_p1srq"]
+[ext_resource type="Texture2D" uid="uid://b6yms0gw4ttpp" path="res://sprites/musical_shrimp/xylophone_sticks/right_hit_1.png" id="7_5gyl1"]
+[ext_resource type="Texture2D" uid="uid://cjq3x37h60jcj" path="res://sprites/musical_shrimp/xylophone_sticks/right_hit_2.png" id="8_1rfw0"]
+[ext_resource type="Script" uid="uid://dobcbapy5cxc1" path="res://scripts/bg_animated_sprite2d.gd" id="8_8gtjf"]
+[ext_resource type="Texture2D" uid="uid://lvbqowyq5kwv" path="res://sprites/musical_shrimp/xylophone_sticks/right_idle.png" id="9_8gtjf"]
+[ext_resource type="AudioStream" uid="uid://bdqea31g7ltry" path="res://music/musical_shrimp/MusicalShrimp1xylophone.wav" id="12_xk7jr"]
+[ext_resource type="AudioStream" uid="uid://c34vhl1p83r5c" path="res://sounds/musical_shrimp/Discordantnote_xylophone.wav" id="13_avvpq"]
+[ext_resource type="Script" uid="uid://dguomqfj4madp" path="res://encounters/musical_shrimp/panel.gd" id="14_thjsn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yoxw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kq137")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_yyc20")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_p1srq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bb5cq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_5gyl1")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_1rfw0")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_8gtjf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6yv80"]
+font_size = 48
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Xylophone" type="Node2D"]
+script = ExtResource("1_dhru0")
+colors = Array[Color]([Color(0.4509804, 0.76862746, 0.3882353, 1), Color(0.96862745, 0.8117647, 0.33333334, 1), Color(1, 0.10980392, 0.7058824, 1), Color(1, 1, 1, 1)])
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("2_yoxw7")
+script = ExtResource("3_1rfw0")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576.00006, 325.5)
+scale = Vector2(0.5989583, 0.59907407)
+texture = ExtResource("3_bb5cq")
+script = ExtResource("3_1rfw0")
+
+[node name="left" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yoxw7")
+animation = &"2"
+script = ExtResource("8_8gtjf")
+metadata/_edit_lock_ = true
+
+[node name="right" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bb5cq")
+animation = &"2"
+script = ExtResource("8_8gtjf")
+metadata/_edit_lock_ = true
+
+[node name="spawn1" type="Node2D" parent="."]
+position = Vector2(525, 3)
+
+[node name="spawn2" type="Node2D" parent="."]
+position = Vector2(554, 3)
+
+[node name="spawn3" type="Node2D" parent="."]
+position = Vector2(595, 3)
+
+[node name="spawn4" type="Node2D" parent="."]
+position = Vector2(629, 3)
+
+[node name="end1" type="Node2D" parent="."]
+position = Vector2(382, 373)
+
+[node name="end2" type="Node2D" parent="."]
+position = Vector2(457, 375)
+
+[node name="end3" type="Node2D" parent="."]
+position = Vector2(677, 374)
+
+[node name="end4" type="Node2D" parent="."]
+position = Vector2(757, 374)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_xk7jr")
+bus = &"Music"
+
+[node name="DiscordantNote" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_avvpq")
+bus = &"SFX"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_thjsn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -24.5
+offset_right = 200.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press 'Space' To Start!"
+label_settings = SubResource("LabelSettings_6yv80")
+horizontal_alignment = 1
+vertical_alignment = 1

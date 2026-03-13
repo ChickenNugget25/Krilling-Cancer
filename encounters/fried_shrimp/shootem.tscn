@@ -1,0 +1,124 @@
+[gd_scene load_steps=15 format=3 uid="uid://dnam5xt18a5qh"]
+
+[ext_resource type="Script" uid="uid://djxkyrfrda4y4" path="res://scripts/fried_shrimp/shootem.gd" id="1_8e876"]
+[ext_resource type="Shader" uid="uid://cf16gtnmqrf2u" path="res://scripts/fried_shrimp/color.gdshader" id="2_8e876"]
+[ext_resource type="Shader" uid="uid://ehj1ro4scu2t" path="res://scripts/fried_shrimp/lsd.gdshader" id="2_nmu0g"]
+[ext_resource type="Shader" uid="uid://c8mjkqlttwtuu" path="res://scripts/fried_shrimp/vaporwave.gdshader" id="2_qnqfj"]
+[ext_resource type="Texture2D" uid="uid://bislvvr8eormm" path="res://sprites/fried_shrimp/IMG_0149.PNG" id="3_0bf6m"]
+[ext_resource type="AudioStream" uid="uid://bsu8dcgftqfhr" path="res://sounds/fried_shrimp/Gun shoot noise .wav" id="4_tecxc"]
+[ext_resource type="AudioStream" uid="uid://wa4xuov4fkt" path="res://music/fried_shrimp/Friedshrimp.wav" id="6_4vdto"]
+[ext_resource type="Script" uid="uid://b72pfb4wsklt5" path="res://scripts/play.gd" id="7_tecxc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0bf6m"]
+shader = ExtResource("2_qnqfj")
+shader_parameter/brightness = 1.0
+shader_parameter/anchor = -0.5
+shader_parameter/speed_scale = 1.0
+shader_parameter/fov = 0.2
+shader_parameter/line_count = 1.0
+shader_parameter/background_color = Color(0, 0.1, 0.2, 1)
+shader_parameter/grid_color = Color(1, 0.5, 1, 1)
+shader_parameter/rainbow_intensity = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnqfj"]
+atlas = ExtResource("3_0bf6m")
+region = Rect2(0, 0, 650, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vdto"]
+atlas = ExtResource("3_0bf6m")
+region = Rect2(650, 0, 650, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qnqfj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnqfj")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vdto")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnqfj"]
+shader = ExtResource("2_8e876")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4vdto"]
+shader = ExtResource("2_nmu0g")
+shader_parameter/speed = 0.2
+shader_parameter/frequency = 8.0
+
+[node name="shootem" type="Node2D"]
+script = ExtResource("1_8e876")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer3"]
+material = SubResource("ShaderMaterial_0bf6m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer4"]
+
+[node name="everything_parent" type="Node2D" parent="CanvasLayer4/Node2D"]
+
+[node name="shrimp_gun" type="AnimatedSprite2D" parent="CanvasLayer4/Node2D"]
+position = Vector2(595, 506)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_qnqfj")
+animation = &"idle"
+offset = Vector2(117.73, 191.07)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer4/Node2D/shrimp_gun"]
+stream = ExtResource("4_tecxc")
+volume_db = -1.51
+bus = &"SFX"
+
+[node name="CanvasLayer5" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer5"]
+material = SubResource("ShaderMaterial_qnqfj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer6" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer6"]
+material = SubResource("ShaderMaterial_4vdto")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_4vdto")
+volume_db = -3.151
+bus = &"Music"
+script = ExtResource("7_tecxc")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

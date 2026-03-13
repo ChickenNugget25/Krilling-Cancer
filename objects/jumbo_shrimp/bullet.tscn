@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bi1gcri0yb7lo"]
+
+[ext_resource type="Texture2D" uid="uid://b8yfa18hyttv7" path="res://icon.svg" id="1_qsgkg"]
+[ext_resource type="Script" uid="uid://1cpr4wekfllu" path="res://scripts/jumbo_shrimp/bullet.gd" id="2_ugj8n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugj8n"]
+size = Vector2(128, 128)
+
+[node name="Bullet" type="Sprite2D"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_qsgkg")
+script = ExtResource("2_ugj8n")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_ugj8n")

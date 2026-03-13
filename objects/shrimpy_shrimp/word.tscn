@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1xmo1d20qxex"]
+
+[ext_resource type="Texture2D" uid="uid://bwovgi41abdax" path="res://sprites/shrimpy/book.PNG" id="1_mb16t"]
+[ext_resource type="Script" uid="uid://sef8v5qkhgor" path="res://scripts/shrimpy_shrimp/word.gd" id="2_2vg0a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_puwuq"]
+font_size = 32
+outline_size = 64
+outline_color = Color(0.5033745, 0.5033746, 0.5033746, 1)
+
+[node name="word" type="Sprite2D"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_mb16t")
+script = ExtResource("2_2vg0a")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.5
+offset_top = -382.5
+offset_right = -151.5
+offset_bottom = -337.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hello world"
+label_settings = SubResource("LabelSettings_puwuq")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,348 @@
+[
+	{
+		"text": "Well, we made it!",
+		"sprite": "happy"
+	},
+	{
+		"text": "It's our wedding day! Anthony!!! We're getting married!!"
+	},
+	{
+		"text": "..."
+	},
+	{
+		"text": "Wow this guy is sooo boring, HEY CAN YOU JUST ASK US IF WE DO ALREADY??"
+	},
+	{
+		"text": "Thank you. I do!",
+		"options": ["I do also.", "I don't"],
+		"options_path": [
+			[
+				{
+					"text": "Anthony! You're supposed to say \"I do\" not \"I do also\", what the shrimp??",
+					"sprite": "mad",
+					"rating": -75,
+					"options": ["Oh okay, sorry.. I do!", "Oh okay, nevermind, I don't."],
+					"options_path": [
+						[
+							{
+								"text": "No, no.. it's not the same. You ruined it... You ruined it. It felt so fake when you said it, you just said it because I told you to, didn't you?",
+								"rating": -25,
+								"options": ["Honey I would never", "I do."],
+								"options_path": [
+									[
+										{
+											"text": "I don't think you're telling the truth. Whatever let's just get the stupid wedding over with.",
+											"sprite": "indifferent",
+											"rating": -25
+										}
+									],
+									[
+										{
+											"text": "No. It's not right. You're saying it wrong. You don't really mean it.",
+											"rating": -100,
+											"options": ["Sorry.", "I do."],
+											"options_path": [
+												[
+													{
+														"text": "Cod all-mighty, Anthony, don't tell me you're sorry! You shouldn't have said it so weird if you were sorry or even cared about it in the first place!",
+														"rating": -100
+													}
+												],
+												[
+													{
+														"text": "NO. It's not right! You don't mean it!",
+														"rating": -100,
+														"options": ["No, I really do mean it!", "I do."],
+														"options_path": [
+															[
+																{
+																	"text": "Anthony I can tell by the way you're talking that you don't mean it. If you meant it you'd sound different. You'd sound like you meant it.",
+																	"rating": -100
+																}
+															],
+															[
+																{
+																	"text": "I KNOW YOU DON'T MEAN IT ANTHONY STOP!",
+																	"rating": -100,
+																	"options": ["I MEAN IT!", "I do."],
+																	"options_path": [
+																		[
+																			{
+																				"text": "ANTHONY JUST SHUT UP OKAY JUST SHUT IT I DON'T WANT TO FISHING HEAR IT ANYMORE OK JUST SHUT UP AND LET'S GET ON WITH THE STUPID FISHING WEDDING",
+																				"rating": -100
+																			}
+																		],
+																		[
+																			{
+																				"text": "YOU DON'T FISHING MEAN IT I KNOW YOU DON'T FISHING MEAN IT STOP IT STOP IT STOP IT ANTHONY STOP IT!",
+																				"rating": -100,
+																				"options": ["You're right I don't really haha.", "I do."],
+																				"options_path": [
+																					[
+																						{
+																							"text": "Anthony.. You.. You meant it? That time?? Was it real? Did you really mean it then???",
+																							"sprite": "shocked",
+																							"options": ["No", "I do."],
+																							"options_path": [
+																								[
+																									{
+																										"text": "You're an imbecile Anthony.",
+																										"sprite": "mad",
+																										"game_over": true
+																									}
+																								],
+																								[
+																									{
+																										"text": "Oh my gosh. You meant it! YOU MEANT IT ANTHONY YOU MEANT IT! WE'RE MARRIED!! WE'RE MARRIED WEEEEEEHOOOO!!1!!!",
+																										"sprite": "surprised",
+																										"rating": 5000000,
+																										"instant_win": true
+																									}
+																								]
+																							]
+																						}
+																					]
+																				]
+																			}
+																		]
+																	]
+																}
+															]
+														]
+													}
+												]
+											]
+										}
+									]
+								]
+							}
+						],
+						[
+							{
+								"text": "Honey you aren't supposed to say that you're supposed to say that you want to be with me forever and ever.",
+								"sprite": "indifferent",
+								"rating": -25
+							},
+							{
+								"text": "Why else would you have asked me to marry you?",
+								"sprite": "shocked",
+								"options": ["I don't know, that whole thing just seems so exhausting. I'm not sure", "Shrimpella dared me to."],
+								"options_path": [
+									[
+										{
+											"text": "Oh, well that's okay babe I kind of rushed you into it. Here, I'll make it easy on you.",
+											"sprite": "indifferent"
+										},
+										{
+											"text": "We'll play a game of Prawn Paper Scissors. If I win, you marry me. If you win, I marry you."
+										},
+										{
+											"text": "Ready? Prawn, Paper, Scissors, Shoot!",
+											"options": ["Prawn", "Paper", "Scissors"],
+											"options_path": [
+												[
+													{
+														"text": "Paper! You lose and you have to marry me! YAYAYAYAYAYAYAYAY!",
+														"sprite": "happy",
+														"rating": 500000,
+														"instant_win": true
+													}
+												],
+												[
+													{
+														"text": "Prawn! I lost D:",
+														"rating": -25
+													},
+													{
+														"text": "But... I still get to marry you! YAYAYAYAYAYAYAYAYAY!",
+														"rating": 500000,
+														"instant_win": true
+													}
+												],
+												[
+													{
+														"text": "Prawn! You lose and you have to marry me! YAYAYAYAYAYAYAYAY!",
+														"sprite": "happy",
+														"rating": 500000,
+														"instant_win": true
+													}
+												]
+											]
+										}
+									],
+									[
+										{
+											"text": "That... p r a w n.",
+											"rating": -100,
+											"sprite": "mad"
+										},
+										{
+											"text": "I'm- I'm gonna kill her.",
+											"rating": -100
+										},
+										{
+											"text": "I'm gonna kill her.",
+											"rating": -100
+										},
+										{
+											"text": "I'm gonna KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER I'M GONNA KILL HER!",
+											"game_over": true
+										}
+									]
+								]
+							}
+						]
+					]
+				}
+			],
+			[
+				{
+					"text": "You.. You don't? Anthony we planned this wedding for like five months and we've confessed our love for each other like a thousand times! How can you say that you don't??",
+					"rating": -75,
+					"sprite": "mad",
+					"options": ["I'm in love with Shrimpella now.", "I love you.. Like a really, really good friend."],
+					"options_path": [
+						[
+							{
+								"text": "Shrimpella?? THAT PRAWN! I'LL KILL HER! Honey it's not your fault Shrimpella has infected your mind with her prawnish ways. You just need to be reminded of our love!!",
+								"rating": 100
+							},
+							{
+								"text": "Remember the time we went to the movie theater and watched O-Shrimp's Eleven? Remember how I lost my shoes after throwing them at our watier for not bringing us more breadsticks? I remember you were so sad that I was shoeless and breadstick-less that you made me shoes out of pure popcorn bucket.",
+								"sprite": "happy"
+							},
+							{
+								"text": "Remember the time you chased that wild crab out of my hair, then put it in a bag, took it home, and cooked it without me knowing? And then you gave it to me but you forgot I was a vegan so you ended up eating it instead of me, even though you made it for me? And then you got food poisioning?"
+							},
+							{
+								"text": "Remember the time I was all alone on Shrimpmas Eve and I called you to come over but instead of it just being you you brought your entire family and it turns out humans barely fit into a shrimp house so my entire house exploded with the mass of an entire human family? I was so mad but it was so funny you made my year."
+							},
+							{
+								"text": "Remember the time I asked if you were really both a geologist and a scientist, so I asked you to do a science experiment and you reanimated my dead grandmother but something went wrong in the spell so she was evil and was coming for my brains but then you roundhouse kicked her back into her grave but it turned out she can't actually die because she's already dead so now she's buried under 6 square feet of dirt and we're just hoping she never resurfaces because if she does she'll probably just come for my brains again?"
+							},
+							{
+								"text": "Remember the time right now when I said that Shrimpella's a prawn and that I'd kill her? Think of all the great moments you've had with me, and let them simmer around inside you and tell me you still love Shrimpella more than me!",
+								"options": ["You're right, I love you!", "Sorry, I love Shrimpella more than you."],
+								"options_path": [
+									[
+										{
+											"text": "Yayayayayayayayaya I changed your mind! Now we can be together forever and ever!",
+											"rating": 200,
+											"sprite": "surprised"
+										}
+									],
+									[
+										{
+											"text": "ARGGGH ANTHONY!!! WHAT DID SHRIMPELLA DO TO YOU???",
+											"rating": -100,
+											"sprite":"mad"
+										},
+										{
+											"text": "I CAN'T BELIEVE YOU ACTUALLY LOVE HER MORE THAN ME! YOU SICK FLAMINGO, NOW YOU'LL NEVER CURE CANCER BECAUSE I'M GOING FAR FAR AWAY, AND I'M TAKING HER WITH ME!"
+											
+										},
+										{
+											"text": "THAT'S RIGHT, I'VE ACTUALLY LOVED SHRIMPELLA THIS WHOLE TIME! AND SHE LOVES ME TOO! I HOPE YOU'RE HAPPY, CUZ YOU'RE GONNA BE ALONE FOREVER.",
+											"game_over": true
+										}
+									]
+								]
+							}
+						],
+						[
+							{
+								"text": "...",
+								"sprite": "indifferent"
+							},
+							{
+								"text": "..."
+							},
+							{
+								"text": "..."
+							},
+							{
+								"text": "..."
+							},
+							{
+								"text": "..."
+							},
+							{
+								"text": "Did you just friendzone me at the altar?",
+								"rating": -25,
+								"options": ["Yeah.", "*Dab*"],
+								"options_path": [
+									[
+										{
+											"text": "Oh."
+										},
+										{
+											"text": "So, was it all like... a prank?"
+										},
+										{
+											"text": "..."
+										},
+										{
+											"text": "..."
+										},
+										{
+											"text": "..."
+										},
+										{
+											"text": "..."
+										},
+										{
+											"text": "heheheh",
+											"sprite": "happy"
+										},
+										{
+											"text": "hahahahahah"
+										},
+										{
+											"text": "HAHAHAHAHAHAHA"
+										},
+										{
+											"text": "You really got me, Anthony! I thought you actually loved me and stuff! Come to find out, you were just my best friend the whole time! Come on, let's go get fajitas.",
+											"rating": 5000000,
+											"instant_win": true
+										}
+									],
+									[
+										{
+											"text": "I need you..",
+											"sprite": "mad"
+										},
+										{
+											"text": "to get out of my sight."
+										},
+										{
+											"text": "Right now.",
+											"game_over": true
+										}
+									]
+								]
+							}
+						]
+					]
+				}
+			]
+		]
+	},
+	{
+		"check": ">50",
+		"true": [
+			{
+				"text": ".....Whatever!! ANTHONY! I love you! I can't stay mad at you!! Let's get married, and let's live happily ever after!!",
+				"instant_win": true
+			}
+		],
+		"false": [
+			{
+				"text": "...I.. I don't love you anymore."
+			},
+			{
+				"text": "Just.. Just get out of here, Anthony.",
+				"game_over": true
+			}
+		]
+	}
+]

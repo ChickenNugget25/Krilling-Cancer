@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://dfbiewtn2hlhy"]
+
+[ext_resource type="Shader" uid="uid://ngtxdspetdix" path="res://scripts/ddr_shrimp/ddr.gdshader" id="1_bh0gt"]
+[ext_resource type="Texture2D" uid="uid://ckhsu7q2elahq" path="res://sprites/ddr_shrimp/ddr/down.png" id="2_w3ntr"]
+[ext_resource type="Script" uid="uid://m8wwguqiwpr1" path="res://scripts/ddr_shrimp/pose.gd" id="3_q7a8d"]
+[ext_resource type="Texture2D" uid="uid://buvo1g8sm0hu8" path="res://sprites/ddr_shrimp/keys/up.PNG" id="4_3pith"]
+[ext_resource type="Texture2D" uid="uid://me6o5ppejnuk" path="res://sprites/ddr_shrimp/keys/down.PNG" id="5_rg0os"]
+[ext_resource type="Texture2D" uid="uid://dl2344uvssd0" path="res://sprites/ddr_shrimp/keys/left.PNG" id="6_paalp"]
+[ext_resource type="Texture2D" uid="uid://ckoj47a81ecnp" path="res://sprites/ddr_shrimp/keys/right.PNG" id="7_o7myy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uh6qq"]
+shader = ExtResource("1_bh0gt")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/width = 10.0
+shader_parameter/pattern = 1
+shader_parameter/inside = true
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(0.3254902, 0.3254902, 0.3254902, 1)
+
+[node name="pose" type="Sprite2D"]
+material = SubResource("ShaderMaterial_uh6qq")
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_w3ntr")
+script = ExtResource("3_q7a8d")
+
+[node name="up" type="Sprite2D" parent="."]
+position = Vector2(233.53294, 41.91617)
+texture = ExtResource("4_3pith")
+
+[node name="down" type="Sprite2D" parent="."]
+position = Vector2(233.53294, 41.91617)
+texture = ExtResource("5_rg0os")
+
+[node name="right" type="Sprite2D" parent="."]
+position = Vector2(233.53291, 41.916164)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("7_o7myy")
+
+[node name="left" type="Sprite2D" parent="."]
+position = Vector2(233.53294, 41.91617)
+texture = ExtResource("6_paalp")

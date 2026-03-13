@@ -1,0 +1,248 @@
+[gd_scene load_steps=29 format=3 uid="uid://bwh1q1dd85cc5"]
+
+[ext_resource type="Script" uid="uid://dcinpes46a15b" path="res://scripts/boxer_shrimp/player.gd" id="1_0xgtk"]
+[ext_resource type="Script" uid="uid://cfqhyr6jb7h2n" path="res://scripts/boxer_shrimp/fight_manager.gd" id="1_hgicx"]
+[ext_resource type="Texture2D" uid="uid://cf8glcfpcprx8" path="res://sprites/boxer_shrimp/Protag.png" id="1_wlcd2"]
+[ext_resource type="Texture2D" uid="uid://dqhf41k3g6c2p" path="res://sprites/boxer_shrimp/Ring.png" id="2_fi1on"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="3_hd8di"]
+[ext_resource type="AudioStream" uid="uid://msid04olf12h" path="res://sounds/boxer/BlockingPunch.wav" id="6_r0q2w"]
+[ext_resource type="Script" uid="uid://6oxsjpssrqog" path="res://scripts/play_with_pitch_mod.gd" id="7_ct34u"]
+[ext_resource type="AudioStream" uid="uid://c4eeb4lsnh44b" path="res://sounds/boxer/Punch Hits .wav" id="8_ct34u"]
+[ext_resource type="AudioStream" uid="uid://cosulgcuv13ac" path="res://sounds/boxer/CrowdCheer.wav" id="9_5t77h"]
+[ext_resource type="AudioStream" uid="uid://bd7f3xvraaewu" path="res://sounds/boxer/Fight over .wav" id="9_qxl5f"]
+[ext_resource type="AudioStream" uid="uid://ce6sydsubu7gr" path="res://sounds/boxer/PlayerCheer.wav" id="11_1nm4g"]
+[ext_resource type="AudioStream" uid="uid://dlvap7gukcg6r" path="res://sounds/boxer/Playerdeath.wav" id="12_iuirw"]
+[ext_resource type="AudioStream" uid="uid://dngguwc0usb" path="res://sounds/boxer/Punchmisses.wav" id="13_8ijq1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xgtk"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(189, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdvc0"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(108, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgicx"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(135, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2bnu"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(162, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haciu"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(0, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi1on"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(27, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqbgf"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(27, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhc1t"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(54, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd8di"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(27, 0, 27, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p83eo"]
+atlas = ExtResource("1_wlcd2")
+region = Rect2(81, 0, 27, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fhc1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xgtk")
+}],
+"loop": true,
+"name": &"block",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdvc0")
+}],
+"loop": true,
+"name": &"celebrate",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgicx")
+}],
+"loop": true,
+"name": &"dodge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2bnu")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haciu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi1on")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqbgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhc1t")
+}],
+"loop": false,
+"name": &"lower_punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd8di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p83eo")
+}],
+"loop": false,
+"name": &"upper_punch",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_0xgtk"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fi1on"]
+bg_color = Color(0, 0, 0, 0.59607846)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqbgf"]
+bg_color = Color(0.89411765, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd8di"]
+bg_color = Color(0, 0.8156863, 0, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_hgicx")
+fighter_scene = "res://objects/boxer_shrimp/shrimp.tscn"
+
+[node name="Ring" type="Sprite2D" parent="."]
+position = Vector2(276, 156)
+scale = Vector2(6, 6)
+texture = ExtResource("2_fi1on")
+script = ExtResource("3_hd8di")
+
+[node name="EnemyParent" type="Node2D" parent="."]
+
+[node name="Protag" type="AnimatedSprite2D" parent="."]
+position = Vector2(576, 470)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fhc1t")
+animation = &"upper_punch"
+script = ExtResource("1_0xgtk")
+dodge_curve = SubResource("Curve_0xgtk")
+
+[node name="dodgeCooldown" type="Timer" parent="Protag"]
+wait_time = 0.35
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 147.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 20
+
+[node name="EnemyHealthBar" type="ProgressBar" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_fi1on")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bqbgf")
+value = 100.0
+show_percentage = false
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 20
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="CanvasLayer/MarginContainer2"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_fi1on")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hd8di")
+value = 100.0
+show_percentage = false
+
+[node name="PlayerCounterTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="EnemyCounterTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="blockingpunch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_r0q2w")
+volume_db = 1.891
+bus = &"SFX"
+script = ExtResource("7_ct34u")
+
+[node name="punchhits" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_ct34u")
+volume_db = -3.846
+pitch_scale = 1.2
+bus = &"SFX"
+script = ExtResource("7_ct34u")
+
+[node name="crowdcheer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_5t77h")
+bus = &"SFX"
+
+[node name="fight_over" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_qxl5f")
+volume_db = -1.576
+bus = &"SFX"
+
+[node name="player_cheer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_1nm4g")
+volume_db = -8.825
+bus = &"SFX"
+
+[node name="player_death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_iuirw")
+volume_db = 3.467
+bus = &"SFX"
+
+[node name="punch_misses" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_8ijq1")
+volume_db = -2.836
+bus = &"SFX"
+script = ExtResource("7_ct34u")
+
+[connection signal="timeout" from="Protag/dodgeCooldown" to="Protag" method="_on_dodge_cooldown_timeout"]
+[connection signal="timeout" from="PlayerCounterTimer" to="." method="_player_counter_timer_timeout"]
+[connection signal="timeout" from="EnemyCounterTimer" to="." method="_enemy_counter_timer_timeout"]

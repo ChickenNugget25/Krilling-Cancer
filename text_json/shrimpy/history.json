@@ -1,0 +1,32 @@
+{
+	"gw": [
+		"george washington",
+		"washington"
+	],
+	"mlk": [
+		"dr martin luther king jr",
+		"martin luther king",
+		"mlk",
+		"martin luther king jr"
+	],
+	"tj": [
+		"thomas jefferson",
+		"jefferson"
+	],
+	"alex": [
+		"alex trebek",
+		"trebek"
+	],
+	"obama": [
+		"barack obama",
+		"obama"
+	],
+	"tesla": [
+		"nikola tesla",
+		"tesla"
+	],
+	"einstein": [
+		"albert einstein",
+		"einstein"
+	]
+}

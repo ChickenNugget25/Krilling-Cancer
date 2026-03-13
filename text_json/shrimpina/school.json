@@ -1,0 +1,191 @@
+[
+    {
+        "text": "Hello!!!! I'm Shrimpina!!!!!!!!!!!!!!"
+    },
+    {
+        "text": "I sure do love this lovely school!!!"
+    },
+    {
+        "text": "Now, what did you want to tell me?",
+        "options": ["Can you give me notes for Calculus?", "I don't support the use of the pejorative term 'prawn'", "I'm kind of hungry"],
+        "options_path": [
+            [
+                {
+                    "text": "What the shrimp, Anthony!?! I'm not even in Calculus you flamingo!!",
+                    "rating": -50,
+                    "sprite": "mad"
+                }
+            ],
+            [
+                {
+                    "text": "Oh my gosh, Anthony! I was thinking the same thing! I hate it when shrimpkind is put down because of stupid anti-shrimpers! They should all go to Shell!",
+                    "rating": 150,
+                    "sprite": "blush"
+                }
+            ],
+            [
+                {
+                    "text": "You're hungry? So what?",
+                    "sprite": "indifferent",
+                    "options": ["Make me something to eat", "What are you having for lunch?", "I'm not sure.. I've been in the mood for shrimp recently.."],
+                    "options_path": [
+                        [
+                            {
+                                "text": "What the shrimp!?! I'm not your personal chef, Anthony! Get out of my face!",
+                                "rating": -100,
+                                "sprite": "mad"
+                            }
+                        ],
+                        [
+                            {
+                                "text": "I'm having a veggie burger with fries and a salad!",
+                                "sprite": "indifferent",
+                                "options": ["Give it to me.", "Ew, are you a vegan?", "Sounds like it's really good"],
+                                "options_path": [
+                                    [
+                                        {
+                                            "text": "I'm not just gonna give you my lunch, Anthony.",
+                                            "sprite": "mad",
+                                            "rating": -50
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "text": "Uh... Yeah, Anthony, I am a vegan! I literally don't eat animal products to save the enviornment and because it's morally correct and you think that's stupid? Well maybe YOU'RE stupid, Anthony.",
+                                            "sprite": "mad",
+                                            "rating": -100
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "text": "Yeah! I'm really looking forward to it!",
+                                            "rating": 50
+                                        }
+                                    ]
+                                ]
+                            }
+                        ],
+                        [
+                            {
+                                "text": "No No No NO!! NOOOO!! You did NOT just tell me you actually WANT to eat shrimp you disgusting flamingo! GET OUT OF HERE!",
+                                "sprite": "mad",
+                                "game_over": true
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ]
+    },
+    {
+        "text": "Anyway.. What are you doing later?",
+        "options": ["Probably gonna read some Virginia Shrimp and drink a Matcha Krillatte", "I'm going to chess club later!", "I'm hanging out with Shrimpella later"],
+        "options_path": [
+            [
+                {
+                    "text": "Ew what the shrimp? You're so fake. No one actually likes Virginia Shrimp or Matcha Krillattes what the heck",
+                    "sprite": "indifferent",
+                    "rating": -100
+                }
+            ],
+            [
+                {
+                    "text": "Oh my gosh, Anthony! Are you a nerd or something!?? You know I [wave]LOVE[/wave] nerds",
+                    "options": ["Really!? Because I'm a huge, gigantic nerd!!!", "No I'm not a nerd, I'm a really cool guy with slicked back hair."],
+                    "options_path": [
+                        [
+                            {
+                                "text": "NO! NOT REALLY HAHAHAHAHAHAHAHAHAH LMSAO (laugh my shrimping abs off) I HATE NERDS, ARE YOU A NERD?? LMAO",
+                                "sprite": "evil",
+                                "rating": -150
+                            }
+                        ],
+                        [
+                            {
+                                "text": "Oh! Oh haha I was just kidding about that thing about loving nerds haha lol I don't really like nerds I actually like cool guys with slicked back hair haha lol.",
+                                "sprite": "surprised",
+                                "rating": 150
+                            }
+                        ]
+                    ]
+                }
+            ],
+            [
+                {
+                    "text": "Oh SHRIMP NO. Not Shrimpella that.. THAT PRAWN!!!!",
+                    "sprite": "mad",
+                    "rating": -75,
+                    "options": ["Hold on. Did you just use the pejorative term 'prawn'?", "She is kind of a prawn, lmao."],
+                    "options_path": [
+                        [
+                            {
+                                "text": "Uhhh.. uhh... Uhhhh.. Oh shrimp.. Ok I did, BUT I SWEAR I'M NOT A RACIST! Listen, you were talking to me because you wanted to go out with me.. Right? So if I agree to go dinner with you, will you not mention this to anyone??",
+                                "sprite": "shocked",
+                                "options": ["Uh.. okay, sure.", "Ew no, go to Shell you racist!"],
+                                "options_path": [
+                                    [
+                                        {
+                                            "text": "Ok!! See ya at dinner! How does 6pm Friday sound??",
+                                            "sprite": "happy",
+                                            "instant_win": true
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "text": "Ok.. Fine! I'll see you in Shell, Anthony!",
+                                            "sprite": "mad",
+                                            "game_over": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ],
+                        [
+                            {
+                                "text": "Dude she is!!! I hate her so much oh my gosh. You should just ditch her and hang with me",
+                                "rating": 200,
+                                "sprite": "blush"
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ]
+    },
+    {
+        "text": "Wow.. So what do you think of our teacher, Ms. Crawshell?",
+        "sprite": "basic",
+        "options": ["She's a very respectful and kind soul.", "She'd probably taste better than she can teach."],
+        "options_path": [
+            [
+                {
+                    "text": "Ew what? I hate her! She's so annoying and so stuck-up! I bet a gold fish could teach better than her! Do you even pay any attention during class???",
+                    "rating": -75,
+                    "sprite": "indifferent"
+                }
+            ],
+            [
+                {
+                    "text": "Oh my gosh Anthony that's so insensitive of you! But you're kind of right I can't even lie. I mean I'm a vegan but she sucks at teaching!",
+                    "rating": 100,
+                    "sprite": "blush"
+                }
+            ]
+        ]
+    },
+    {
+        "check": ">50",
+        "true": [
+            {
+                "text": "Anthony!! We should go out to dinner sometime, wouldn't that be cool?",
+                "sprite": "blush"
+            }
+        ],
+        "false": [
+            {
+                "text": "Anthony, I'm gonna be honest, I don't really like you.. So.. Yeah..",
+                "sprite": "indifferent"
+            }
+        ]
+    }
+]

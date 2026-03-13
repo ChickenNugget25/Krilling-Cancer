@@ -1,0 +1,180 @@
+[gd_scene load_steps=16 format=3 uid="uid://dubuidibduoej"]
+
+[ext_resource type="Texture2D" uid="uid://bx20b1bw2xd1j" path="res://sprites/shrimpina/shrimpina_basic.png" id="1_02obg"]
+[ext_resource type="Script" uid="uid://ukqo4fxdyfv1" path="res://scripts/shrimpina/textbox.gd" id="1_yeoxw"]
+[ext_resource type="Texture2D" uid="uid://bm6b54u1k5wlf" path="res://sprites/shrimpina/shrimpina_blush.png" id="2_dbh4s"]
+[ext_resource type="Texture2D" uid="uid://d33ouyveqhfiu" path="res://sprites/shrimpina/shrimpina_challenging.png" id="3_yeoxw"]
+[ext_resource type="Texture2D" uid="uid://cqi86obkhhq27" path="res://sprites/shrimpina/shrimpina_indifferent.png" id="4_qofkj"]
+[ext_resource type="Texture2D" uid="uid://ds158lbxu47bo" path="res://sprites/shrimpina/shrimpina_mad.png" id="5_d5lxk"]
+[ext_resource type="Texture2D" uid="uid://dxjx23ujr0hka" path="res://sprites/shrimpina/shrimpina_evil.png" id="5_qofkj"]
+[ext_resource type="Texture2D" uid="uid://c3dqrgl3bwunn" path="res://sprites/shrimpina/shrimpina_happy.png" id="6_d5lxk"]
+[ext_resource type="Texture2D" uid="uid://cnx0qhy4gvq1q" path="res://sprites/shrimpina/shocked.png" id="6_yvhd1"]
+[ext_resource type="Texture2D" uid="uid://bx2arvdh64bkr" path="res://sprites/shrimpina/shrimpina_surprised_blush.png" id="7_lem2q"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="8_dbh4s"]
+[ext_resource type="Texture2D" uid="uid://jmki5tyqis2b" path="res://sprites/ui/IMG_0128.PNG" id="12_hvhte"]
+[ext_resource type="AudioStream" uid="uid://cu6xr2m6k4hlx" path="res://music/shrimpina/Shrimpina.wav" id="13_1xcoy"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="14_6v64s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6uqd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_02obg")
+}],
+"loop": true,
+"name": &"basic",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dbh4s")
+}],
+"loop": true,
+"name": &"blush",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yeoxw")
+}],
+"loop": true,
+"name": &"challenging",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qofkj")
+}],
+"loop": true,
+"name": &"evil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d5lxk")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qofkj")
+}],
+"loop": true,
+"name": &"indifferent",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_d5lxk")
+}],
+"loop": true,
+"name": &"mad",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yvhd1")
+}],
+"loop": true,
+"name": &"shocked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lem2q")
+}],
+"loop": true,
+"name": &"surprised",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_yeoxw")
+
+[node name="background" type="Sprite2D" parent="."]
+
+[node name="Shrimpina" type="AnimatedSprite2D" parent="."]
+position = Vector2(873, 250)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_g6uqd")
+animation = &"basic"
+script = ExtResource("8_dbh4s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer"]
+offset_left = 109.0
+offset_top = 451.0
+offset_right = 760.0
+offset_bottom = 632.0
+texture = ExtResource("12_hvhte")
+patch_margin_left = 24
+patch_margin_top = 5
+patch_margin_right = 24
+patch_margin_bottom = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_edit_lock_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/NinePatchRect/MarginContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "hello world"
+visible_characters_behavior = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -506.0
+offset_bottom = -317.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="options" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/options"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hello World"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/options"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hello World"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button3" type="Button" parent="CanvasLayer/MarginContainer/options"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hello World"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_1xcoy")
+volume_db = -0.5
+bus = &"Music"
+script = ExtResource("14_6v64s")

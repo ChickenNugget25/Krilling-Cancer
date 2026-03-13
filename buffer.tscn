@@ -1,0 +1,106 @@
+[gd_scene load_steps=7 format=3 uid="uid://42fiu4pr7hqu"]
+
+[ext_resource type="Script" uid="uid://up8ev0mp1f5n" path="res://scripts/buffer.gd" id="1_wspkm"]
+[ext_resource type="Texture2D" uid="uid://cohmjxdul8bw5" path="res://sprites/shrimpy/hero.PNG" id="2_vjs8k"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="3_u7xks"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tsgji"]
+font_size = 55
+
+[sub_resource type="LabelSettings" id="LabelSettings_wspkm"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_u7xks"]
+font_size = 32
+
+[node name="Buffer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wspkm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -277.5
+offset_right = 236.0
+offset_bottom = 277.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 44
+
+[node name="Title" type="Label" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Hello World!"
+label_settings = SubResource("LabelSettings_tsgji")
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(550, 400)
+layout_mode = 2
+text = "hello world"
+label_settings = SubResource("LabelSettings_wspkm")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Press 'Space' to continue!"
+label_settings = SubResource("LabelSettings_wspkm")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 903.0
+offset_top = 70.0
+offset_right = 1098.0
+offset_bottom = 141.0
+text = "Shrimpy Shrimp"
+label_settings = SubResource("LabelSettings_u7xks")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Skip!"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(990, 268)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vjs8k")
+script = ExtResource("3_u7xks")
+
+[connection signal="pressed" from="ColorRect/MarginContainer/Button" to="." method="_skip_pressed"]

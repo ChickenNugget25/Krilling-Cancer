@@ -1,0 +1,125 @@
+[gd_scene load_steps=15 format=3 uid="uid://dhiivrflpr5rh"]
+
+[ext_resource type="Texture2D" uid="uid://c7uivnnytewl8" path="res://sprites/boxer_shrimp/ShrimpSpriteSheet.png" id="1_praan"]
+[ext_resource type="Script" uid="uid://ja45427d6lxm" path="res://scripts/boxer_shrimp/shrimp.gd" id="2_tqb5f"]
+[ext_resource type="AudioStream" uid="uid://b20qwkdk15ort" path="res://sounds/boxer/Shrimp Death.wav" id="3_kxft7"]
+[ext_resource type="AudioStream" uid="uid://bj3ge5foao3n1" path="res://sounds/boxer/ShrimpCheer.wav" id="4_fks64"]
+[ext_resource type="AudioStream" uid="uid://dpy8akxhrvjk8" path="res://sounds/boxer/ShrimpDamage.wav" id="5_4cuvb"]
+[ext_resource type="Script" uid="uid://6oxsjpssrqog" path="res://scripts/play_with_pitch_mod.gd" id="6_fjlt5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqb5f"]
+atlas = ExtResource("1_praan")
+region = Rect2(384, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxft7"]
+atlas = ExtResource("1_praan")
+region = Rect2(192, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fks64"]
+atlas = ExtResource("1_praan")
+region = Rect2(320, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cuvb"]
+atlas = ExtResource("1_praan")
+region = Rect2(0, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjlt5"]
+atlas = ExtResource("1_praan")
+region = Rect2(256, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgiq3"]
+atlas = ExtResource("1_praan")
+region = Rect2(128, 0, 64, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dama"]
+atlas = ExtResource("1_praan")
+region = Rect2(64, 0, 64, 89)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2p6gk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqb5f")
+}],
+"loop": true,
+"name": &"defeated",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxft7")
+}],
+"loop": true,
+"name": &"dodge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fks64")
+}],
+"loop": true,
+"name": &"high_hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cuvb")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjlt5")
+}],
+"loop": true,
+"name": &"low_hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgiq3")
+}],
+"loop": true,
+"name": &"punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dama")
+}],
+"loop": true,
+"name": &"tell",
+"speed": 5.0
+}]
+
+[node name="Shrimp" type="AnimatedSprite2D"]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_2p6gk")
+animation = &"idle"
+script = ExtResource("2_tqb5f")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_kxft7")
+volume_db = -5.357
+bus = &"SFX"
+
+[node name="cheer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_fks64")
+volume_db = -7.248
+bus = &"SFX"
+
+[node name="hurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_4cuvb")
+bus = &"SFX"
+script = ExtResource("6_fjlt5")
+pitch_high = 1.1
+pitch_low = 1.0
+
+[connection signal="animation_looped" from="." to="." method="_on_animation_looped"]
+[connection signal="timeout" from="Timer" to="." method="_timeout"]

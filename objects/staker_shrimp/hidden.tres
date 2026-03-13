@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://d3a0abnp5y2jx"]
+
+[ext_resource type="Texture2D" uid="uid://chpjlnjvmkxc6" path="res://sprites/staker_shrimp/card_back.png" id="1_i8l38"]
+
+[resource]
+texture = ExtResource("1_i8l38")

@@ -1,0 +1,329 @@
+[gd_scene load_steps=16 format=3 uid="uid://bnemm7fs6r6ko"]
+
+[ext_resource type="Script" uid="uid://cs67vdf8dp35i" path="res://scripts/staker_shrimp/blackjack.gd" id="1_ai6ko"]
+[ext_resource type="Texture2D" uid="uid://c3m011mksayna" path="res://sprites/staker_shrimp/IMG_0140.PNG" id="2_mwy4c"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="3_13o7d"]
+[ext_resource type="Texture2D" uid="uid://bfkdbc26oljen" path="res://sprites/staker_shrimp/IMG_0142.PNG" id="4_uk280"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="5_13o7d"]
+[ext_resource type="Texture2D" uid="uid://crtj2youetn5s" path="res://sprites/staker_shrimp/IMG_0143.PNG" id="6_13o7d"]
+[ext_resource type="StyleBox" uid="uid://d3a0abnp5y2jx" path="res://objects/staker_shrimp/hidden.tres" id="7_uk280"]
+[ext_resource type="AudioStream" uid="uid://c8d6o5vy7b0hw" path="res://sounds/staker_shrimp/MoneyBeingAwarded.wav" id="8_bvuif"]
+[ext_resource type="AudioStream" uid="uid://cesis7ary1gye" path="res://sounds/staker_shrimp/Moneyspread.wav" id="9_5fsl0"]
+[ext_resource type="Script" uid="uid://6oxsjpssrqog" path="res://scripts/play_with_pitch_mod.gd" id="9_adxxk"]
+[ext_resource type="AudioStream" uid="uid://dwenv6s8vp8s" path="res://music/staker_shrimp/StakerShrimp2.wav" id="10_adxxk"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="11_5fsl0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ai6ko"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eik0p"]
+font_size = 48
+font_color = Color(0, 0.8509804, 0, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ai6ko"]
+font_size = 166
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+
+[node name="StakerShrimp" type="Node2D"]
+script = ExtResource("1_ai6ko")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_mwy4c")
+script = ExtResource("3_13o7d")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(293, 235.00002)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_uk280")
+script = ExtResource("5_13o7d")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(576.5, 323)
+scale = Vector2(0.59739584, 0.59444445)
+texture = ExtResource("6_13o7d")
+script = ExtResource("3_13o7d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 141.0
+offset_top = 333.0
+offset_right = 641.0
+offset_bottom = 595.0
+alignment = 1
+
+[node name="ShrimpHand" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 611.0
+offset_top = 20.0
+offset_right = 1111.0
+offset_bottom = 282.0
+alignment = 1
+
+[node name="Deck" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 1006.0
+offset_top = 351.0
+offset_right = 1291.0
+offset_bottom = 671.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = -186
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Deck"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_uk280")
+metadata/_edit_lock_ = true
+
+[node name="Panel2" type="Panel" parent="CanvasLayer/Deck"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_uk280")
+metadata/_edit_lock_ = true
+
+[node name="Panel3" type="Panel" parent="CanvasLayer/Deck"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_uk280")
+metadata/_edit_lock_ = true
+
+[node name="Panel4" type="Panel" parent="CanvasLayer/Deck"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_uk280")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -368.0
+offset_right = 147.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "HIT ME !"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+text = "STAND !"
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer3"]
+layout_mode = 2
+text = "RAISE !"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -148.0
+offset_top = -73.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pot:"
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/VBoxContainer2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 34
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ai6ko")
+
+[node name="PotMoney" type="Label" parent="CanvasLayer/VBoxContainer2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$400"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer2/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Money:"
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/VBoxContainer2/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 34
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ai6ko")
+
+[node name="PlayerMoney" type="Label" parent="CanvasLayer/VBoxContainer2/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$400"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PlayerScore" type="Label" parent="CanvasLayer"]
+offset_left = 154.0
+offset_top = 273.0
+offset_right = 371.0
+offset_bottom = 322.0
+text = "21"
+label_settings = SubResource("LabelSettings_eik0p")
+
+[node name="DealerScore" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 373.0
+offset_top = 18.0
+offset_right = 590.0
+offset_bottom = 67.0
+text = "21"
+label_settings = SubResource("LabelSettings_eik0p")
+horizontal_alignment = 2
+
+[node name="Bust" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.5
+offset_right = 20.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "BUST!"
+label_settings = SubResource("LabelSettings_ai6ko")
+
+[node name="Lose" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.5
+offset_right = 20.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU LOSE!"
+label_settings = SubResource("LabelSettings_ai6ko")
+
+[node name="Win" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.5
+offset_right = 20.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_ai6ko")
+
+[node name="Tie" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.5
+offset_right = 20.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "TIE!"
+label_settings = SubResource("LabelSettings_ai6ko")
+
+[node name="DealerBust" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.0
+offset_top = -49.0
+offset_right = 403.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEALER BUST!"
+label_settings = SubResource("LabelSettings_ai6ko")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="money_given" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_bvuif")
+bus = &"SFX"
+script = ExtResource("9_adxxk")
+
+[node name="money_moved" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_5fsl0")
+bus = &"SFX"
+script = ExtResource("9_adxxk")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_adxxk")
+bus = &"Music"
+script = ExtResource("11_5fsl0")
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/MarginContainer/Button" to="." method="_hit_me"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/MarginContainer2/Button" to="." method="_stand"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/MarginContainer3/Button" to="." method="_raise"]
+[connection signal="timeout" from="Timer" to="." method="_dealer_timer_timeout"]

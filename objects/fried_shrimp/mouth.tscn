@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://ce0qp6byihlgk"]
+
+[ext_resource type="Texture2D" uid="uid://c0k4q8s3qvrdu" path="res://sprites/fried_shrimp/sprite_sheet.png" id="1_sak7v"]
+[ext_resource type="Script" uid="uid://duq1am3571nr2" path="res://scripts/shrimp_fried_rice/mouth.gd" id="2_sak7v"]
+[ext_resource type="AudioStream" uid="uid://c8rjrxkkpc2i" path="res://sounds/fried_shrimp/Yum! .wav" id="3_jnw5c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnw5c"]
+atlas = ExtResource("1_sak7v")
+region = Rect2(0, 0, 800, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydnuw"]
+atlas = ExtResource("1_sak7v")
+region = Rect2(800, 0, 800, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmq1f"]
+atlas = ExtResource("1_sak7v")
+region = Rect2(0, 800, 800, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx64r"]
+atlas = ExtResource("1_sak7v")
+region = Rect2(0, 0, 800, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gw0vt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnw5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydnuw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmq1f")
+}],
+"loop": false,
+"name": &"eat",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx64r")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sak7v"]
+radius = 168.33333
+height = 480.0
+
+[node name="Node2D" type="AnimatedSprite2D"]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_gw0vt")
+animation = &"idle"
+script = ExtResource("2_sak7v")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-3.3333337, -6.666667)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sak7v")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jnw5c")
+bus = &"SFX"
+
+[connection signal="area_entered" from="Area2D" to="." method="_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_exited"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_playback_finished"]

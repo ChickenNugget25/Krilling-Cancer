@@ -1,0 +1,133 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxfy805ne25it"]
+
+[ext_resource type="Texture2D" uid="uid://b14sxcbe5ktw" path="res://sprites/shrimp_fried_rice/IMG_0103.PNG" id="1_0uevh"]
+[ext_resource type="Script" uid="uid://dhf0ougfyhj4g" path="res://scripts/shrimp_fried_rice/rant.gd" id="1_h7wu1"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="2_iro7i"]
+[ext_resource type="Texture2D" uid="uid://bwgilva6qyrx4" path="res://sprites/shrimp_fried_rice/shrimp_fried_rice.png" id="3_iro7i"]
+[ext_resource type="Script" uid="uid://devy7qk830kry" path="res://scripts/wariowareanim.gd" id="4_hfkcd"]
+[ext_resource type="AudioStream" uid="uid://dll2c2p0mui1x" path="res://music/shrimp_fried_rice/ChefShrimp.wav" id="6_2hvgf"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="6_7ehc2"]
+[ext_resource type="AudioStream" uid="uid://cv6gth3yx1jfw" path="res://sounds/shrimp_fried_rice/first_half.wav" id="6_wko4u"]
+[ext_resource type="AudioStream" uid="uid://dxbgskyeqf2sx" path="res://sounds/shrimp_fried_rice/second_half.wav" id="7_i7m71"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iro7i"]
+font_size = 48
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Rant" type="Node2D"]
+script = ExtResource("1_h7wu1")
+
+[node name="Img0103" type="Sprite2D" parent="."]
+position = Vector2(762, 335)
+texture = ExtResource("1_0uevh")
+script = ExtResource("2_iro7i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(929.00006, 361)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_iro7i")
+script = ExtResource("4_hfkcd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = -219.0
+offset_right = 657.0
+offset_bottom = 356.0
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "I wanted to thank the chef for this amazing fried rice!"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "I wanted to eat you!"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button3" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "I wanted to demand better rice, the one you gave me sucks!"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Button4" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "I desperately need medical attention"
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.5
+offset_right = 330.5
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 20
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer2"]
+visible = false
+layout_mode = 2
+text = "Where Did he go to college"
+label_settings = SubResource("LabelSettings_iro7i")
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer"]
+offset_right = 162.0
+offset_bottom = 93.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Skip" type="Button" parent="CanvasLayer/MarginContainer3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Skip"
+
+[node name="first_half" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_wko4u")
+bus = &"Dialogue"
+
+[node name="second_half" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_i7m71")
+bus = &"Dialogue"
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_2hvgf")
+volume_db = -11.2
+bus = &"Music"
+script = ExtResource("6_7ehc2")
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Button" to="." method="_on_button1_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Button2" to="." method="_on_button2_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Button3" to="." method="_on_button3_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Button4" to="." method="_on_button4_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer3/Skip" to="." method="_on_skip_pressed"]
+[connection signal="finished" from="first_half" to="." method="_first_half_finished"]
+[connection signal="finished" from="second_half" to="." method="_second_half_finished"]

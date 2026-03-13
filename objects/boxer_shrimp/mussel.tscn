@@ -1,0 +1,120 @@
+[gd_scene load_steps=13 format=3 uid="uid://nghni0iwkdbr"]
+
+[ext_resource type="Texture2D" uid="uid://bgt5s4l5b3vos" path="res://sprites/boxer_shrimp/Clam.png" id="1_rguou"]
+[ext_resource type="Script" uid="uid://cqtjcj30uk8ut" path="res://scripts/boxer_shrimp/mussel.gd" id="2_r10go"]
+[ext_resource type="AudioStream" uid="uid://saglhuaknqg6" path="res://sounds/boxer/MusselCheer.wav" id="3_nrkdi"]
+[ext_resource type="AudioStream" uid="uid://cx41qst4k2w2l" path="res://sounds/boxer/Musseldeath.wav" id="4_d7hmv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r10go"]
+atlas = ExtResource("1_rguou")
+region = Rect2(450, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrkdi"]
+atlas = ExtResource("1_rguou")
+region = Rect2(375, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7hmv"]
+atlas = ExtResource("1_rguou")
+region = Rect2(225, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mq6b"]
+atlas = ExtResource("1_rguou")
+region = Rect2(0, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn7fo"]
+atlas = ExtResource("1_rguou")
+region = Rect2(150, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y2s1"]
+atlas = ExtResource("1_rguou")
+region = Rect2(300, 0, 75, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js7q3"]
+atlas = ExtResource("1_rguou")
+region = Rect2(75, 0, 75, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_js7q3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r10go")
+}],
+"loop": true,
+"name": &"block",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrkdi")
+}],
+"loop": true,
+"name": &"defeated",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7hmv")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mq6b")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tn7fo")
+}],
+"loop": true,
+"name": &"punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6y2s1")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_js7q3")
+}],
+"loop": true,
+"name": &"tell",
+"speed": 5.0
+}]
+
+[node name="Mussel" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_js7q3")
+animation = &"block"
+script = ExtResource("2_r10go")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="StunTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="cheer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_nrkdi")
+bus = &"SFX"
+
+[node name="death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_d7hmv")
+volume_db = -1.891
+bus = &"SFX"
+
+[connection signal="animation_looped" from="." to="." method="_on_animation_looped"]
+[connection signal="timeout" from="Timer" to="." method="_timeout"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://cdi2wkxnv2fis"]
+
+[ext_resource type="Script" uid="uid://daenvjd84rd4j" path="res://scripts/game_over.gd" id="1_5wg4w"]
+[ext_resource type="Texture2D" uid="uid://4oehwbcohpro" path="res://sprites/ui/fishing/IMG_0177.PNG" id="1_72bc1"]
+[ext_resource type="Script" uid="uid://devd3swqyb7gk" path="res://scripts/bg.gd" id="2_5wg4w"]
+[ext_resource type="Shader" uid="uid://b4cg3lfu3onsm" path="res://water.gdshader" id="3_tegq7"]
+[ext_resource type="Texture2D" uid="uid://nah8nxmclx6j" path="res://sprites/ui/fishing/IMG_0178.PNG" id="4_hcnwl"]
+[ext_resource type="AudioStream" uid="uid://qq1l3wtdnnhu" path="res://music/ui/Ambienceocean.wav" id="6_hcnwl"]
+[ext_resource type="Script" uid="uid://cp5gm7g3att1n" path="res://scripts/play_and_loop.gd" id="7_pj522"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pj522"]
+shader = ExtResource("3_tegq7")
+shader_parameter/speed = 0.2
+shader_parameter/frequency = 8.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_72bc1"]
+font_size = 138
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5wg4w"]
+font_size = 48
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameOver" type="Node2D"]
+script = ExtResource("1_5wg4w")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(583, 399)
+texture = ExtResource("1_72bc1")
+script = ExtResource("2_5wg4w")
+
+[node name="water" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_pj522")
+position = Vector2(578, 392)
+texture = ExtResource("4_hcnwl")
+script = ExtResource("2_5wg4w")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Lost!"
+label_settings = SubResource("LabelSettings_72bc1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -69.0
+offset_right = 230.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="Label2" type="Label" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+text = "Press 'Space' To Continue!"
+label_settings = SubResource("LabelSettings_5wg4w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_hcnwl")
+script = ExtResource("7_pj522")

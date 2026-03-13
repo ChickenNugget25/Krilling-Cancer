@@ -1,0 +1,128 @@
+[gd_scene load_steps=15 format=3 uid="uid://d2pyhfk12upow"]
+
+[ext_resource type="Shader" uid="uid://c8mjkqlttwtuu" path="res://scripts/fried_shrimp/vaporwave.gdshader" id="1_0yyx4"]
+[ext_resource type="Shader" uid="uid://cf16gtnmqrf2u" path="res://scripts/fried_shrimp/color.gdshader" id="2_arrfh"]
+[ext_resource type="Script" uid="uid://bhbrevoo2j366" path="res://scripts/fried_shrimp/suika_manager.gd" id="2_ila2b"]
+[ext_resource type="Texture2D" uid="uid://b8yfa18hyttv7" path="res://icon.svg" id="2_u8jdf"]
+[ext_resource type="Shader" uid="uid://ehj1ro4scu2t" path="res://scripts/fried_shrimp/lsd.gdshader" id="3_u8jdf"]
+[ext_resource type="AudioStream" uid="uid://wa4xuov4fkt" path="res://music/fried_shrimp/Friedshrimp.wav" id="6_mneos"]
+[ext_resource type="Script" uid="uid://b72pfb4wsklt5" path="res://scripts/play.gd" id="7_ila2b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mneos"]
+shader = ExtResource("1_0yyx4")
+shader_parameter/brightness = 1.0
+shader_parameter/anchor = -0.5
+shader_parameter/speed_scale = 1.0
+shader_parameter/fov = 0.2
+shader_parameter/line_count = 1.0
+shader_parameter/background_color = Color(0, 0.1, 0.2, 1)
+shader_parameter/grid_color = Color(1, 0.5, 1, 1)
+shader_parameter/rainbow_intensity = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yyx4"]
+size = Vector2(1155, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrfh"]
+size = Vector2(43, 656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8jdf"]
+size = Vector2(41, 703)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ila2b"]
+shader = ExtResource("2_arrfh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ljd5"]
+shader = ExtResource("3_u8jdf")
+shader_parameter/speed = 0.2
+shader_parameter/frequency = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ila2b"]
+size = Vector2(128.19647, 237.03702)
+
+[node name="Suika" type="Node2D"]
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer3"]
+material = SubResource("ShaderMaterial_mneos")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer4"]
+script = ExtResource("2_ila2b")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer4/Node2D"]
+position = Vector2(88, 87)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_u8jdf")
+
+[node name="Case" type="StaticBody2D" parent="CanvasLayer4/Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer4/Node2D/Case"]
+position = Vector2(577.5, 676.5)
+shape = SubResource("RectangleShape2D_0yyx4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CanvasLayer4/Node2D/Case"]
+position = Vector2(-21.5, 324)
+shape = SubResource("RectangleShape2D_arrfh")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="CanvasLayer4/Node2D/Case"]
+position = Vector2(1172.5, 350.5)
+shape = SubResource("RectangleShape2D_u8jdf")
+
+[node name="Timer" type="Timer" parent="CanvasLayer4/Node2D"]
+wait_time = 0.2
+
+[node name="non_interact_timer" type="Timer" parent="CanvasLayer4/Node2D"]
+wait_time = 0.8
+one_shot = true
+
+[node name="CanvasLayer5" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer5"]
+material = SubResource("ShaderMaterial_ila2b")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer6" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer6"]
+material = SubResource("ShaderMaterial_8ljd5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_mneos")
+volume_db = -3.151
+bus = &"Music"
+script = ExtResource("7_ila2b")
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(579.5, 150.00002)
+scale = Vector2(10.1796875, 0.2109375)
+texture = ExtResource("2_u8jdf")
+
+[node name="Area2D" type="Area2D" parent="Icon" groups=["ignore"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon/Area2D"]
+position = Vector2(-0.3929329, -199.1112)
+shape = SubResource("RectangleShape2D_ila2b")
+
+[connection signal="body_entered" from="Icon/Area2D" to="CanvasLayer4/Node2D" method="_on_area_2d_body_entered"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ca02yt3gx3y2r"
+path="res://.godot/imported/StartUp .wav-632734e6ba6fc7c0b802dab7a2dd5d99.sample"
+
+[deps]
+
+source_file="res://sounds/boxer/StartUp .wav"
+dest_files=["res://.godot/imported/StartUp .wav-632734e6ba6fc7c0b802dab7a2dd5d99.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
